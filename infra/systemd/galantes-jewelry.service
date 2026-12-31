@@ -1,0 +1,18 @@
+[Unit]
+Description=Galantes Jewelry Docker Stack
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/yoeli/galantesjewelry
+# Remove galantes_* containers created outside compose (e.g. a manual docker run):
+# they block "compose up" with a name conflict and skip the limits in the compose file.
+ExecStartPre=/home/yoeli/galantesjewelry/scripts/production/remove-orphan-containers.sh
+ExecStart=/usr/bin/docker compose -f docker-compose.production.yml up -d
+ExecStop=/usr/bin/docker compose -f docker-compose.production.yml stop
+
+[Install]
+WantedBy=multi-user.target

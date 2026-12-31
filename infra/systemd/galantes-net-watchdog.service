@@ -1,0 +1,6 @@
+[Unit]
+Description=Galantes network watchdog
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/galantes-net-watchdog.sh
